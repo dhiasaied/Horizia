@@ -1,237 +1,169 @@
-# Horizia - Application de Gestion du Temps
+# Horizia
 
-![Horizia Logo](assets/images/logo.png)
+> Clock, alarm, stopwatch and timer in one elegant Flutter application.
 
-## 📱 Description
+## Overview
 
-**Horizia** est une application Flutter complète et polyvalente de gestion du temps, intégrant quatre fonctionnalités principales : **alarme**, **horloge**, **chronomètre** et **minuteur**. Conçue avec une interface moderne et intuitive, elle offre une expérience utilisateur exceptionnelle pour organiser efficacement son temps au quotidien.
+Horizia is a time management application built with Flutter. It gathers four everyday tools, a clock, alarms, a stopwatch and timers, behind a clean tabbed interface with light, dark and system themes.
 
-## ✨ Fonctionnalités Principales
+## Project Objectives
 
-### 🔔 Alarme
-- **Programmation multiple** : Créez plusieurs alarmes simultanément
-- **Personnalisation avancée** : Choix de sons, vibration, snooze intelligent
-- **Récurrence flexible** : Quotidien, jours spécifiques de la semaine
-- **Gestion intuitive** : Création, édition et suppression en un geste
-- **Notifications intelligentes** : Évite les déclenchements multiples
+- Bring the essential time tools together in one application.
+- Offer a clock that users can personalise.
+- Support focus routines with several timers at once.
+- Keep the interface legible, animated and consistent.
 
-### 🕐 Horloge
-- **Affichage double** : Analogique et numérique
-- **Thèmes personnalisables** : Classique, Sombre, Nature, Océan
-- **Styles d'aiguilles** : Classique, Moderne, Minimaliste
-- **Polices variées** : Inter, Roboto, Open Sans, Lato
-- **Mode plein écran** : Expérience immersive
-- **Mode veilleuse** : Luminosité réglable
+## Features
 
-### ⏱️ Chronomètre
-- **Précision extrême** : Suivi au centième de seconde
-- **Gestion des tours** : Enregistrement et analyse des performances
-- **Contrôles complets** : Start, pause, reprise, reset
-- **Historique détaillé** : Consultation des sessions précédentes
-- **Interface optimisée** : Lisibilité parfaite même en mouvement
+### Clock
 
-### ⏰ Minuteur
-- **Multiples compteurs** : Créez plusieurs minuteurs en parallèle
-- **Durées personnalisées** : De quelques secondes à plusieurs heures
-- **Notifications complètes** : Son, vibration, rappels visuels
-- **Gestion avancée** : Start, pause, reprise, arrêt, reset
-- **Actions groupées** : Démarrer/arrêter tous les minuteurs
+- Analogue and digital displays
+- Selectable colour themes, hand styles and fonts
+- Full-screen mode
 
-## 🎨 Interface et Design
+### Alarm
 
-### Design System
-- **Material Design 3** : Interface moderne et cohérente
-- **Thèmes adaptatifs** : Clair, sombre et automatique
-- **Animations fluides** : Transitions élégantes avec Flutter Animate
-- **Responsive** : Optimisé pour smartphones et tablettes
-- **Accessibilité** : Support des lecteurs d'écran
+- Create, edit and delete alarms
+- Labels, weekday repetition, sound and vibration preferences
+- Individual activation
 
-### Navigation
-- **Navigation intuitive** : 4 onglets principaux facilement accessibles
-- **Transitions fluides** : Animations entre les écrans
-- **Feedback visuel** : Indicateurs clairs de l'état des fonctionnalités
-- **Gestes naturels** : Interactions tactiles intuitives
+### Stopwatch
 
-## 🛠️ Architecture Technique
+- Start, pause and reset
+- Lap recording
 
-### Technologies Utilisées
-- **Flutter 3.6+** : Framework de développement cross-platform
-- **Dart** : Langage de programmation moderne et performant
-- **Provider** : Gestion d'état simple et efficace
-- **SharedPreferences** : Persistance des données utilisateur
-- **SQLite** : Base de données locale pour l'historique
+### Timer
 
-### Structure du Projet
-```
-lib/
-├── models/          # Modèles de données
-├── screens/         # Écrans principaux
-├── widgets/         # Composants réutilisables
-├── services/        # Services métier
-├── providers/       # Gestion d'état
-└── main.dart        # Point d'entrée
-```
+- Several timers running at the same time
+- Named presets such as Pomodoro Focus and Quick Break
+- Overview of active timers
 
-### Modèles de Données
-- **Alarm** : Gestion complète des alarmes avec récurrence
-- **TimerModel** : Minuteurs avec options de personnalisation
-- **StopwatchModel** : Chronomètre avec historique des tours
-- **Lap** : Enregistrement des tours du chronomètre
+### Appearance
 
-## 🚀 Installation et Configuration
+- Light, dark and system themes with a saved preference
 
-### Prérequis
-- Flutter SDK 3.6.1 ou supérieur
-- Dart SDK 3.6.1 ou supérieur
-- Android Studio / Xcode pour le développement mobile
-- VS Code avec extensions Flutter recommandées
+## Technologies Used
 
-### Installation
-1. **Cloner le projet**
-   ```bash
-   git clone https://github.com/votre-username/horizia.git
-   cd horizia
-   ```
+| Technology | Usage |
+|---|---|
+| Flutter | Cross-platform UI framework (Material Design) |
+| Dart `^3.6.1` | Programming language |
+| provider | Theme state management |
+| shared_preferences | Saved theme preference |
+| flutter_local_notifications and timezone | Alarm notification service |
+| google_fonts | Interface typography |
+| flutter_animate | Interface animations |
 
-2. **Installer les dépendances**
-   ```bash
-   flutter pub get
-   ```
+`sqflite`, `audioplayers`, `vibration`, `path_provider`, `permission_handler` and `intl` are also declared in `pubspec.yaml` but are not imported by the current code.
 
-3. **Lancer l'application**
-   ```bash
-   flutter run
-   ```
+## UI/UX Design
 
-### Configuration des Permissions
+Horizia follows Material Design with a palette of blue `#3B82F6`, emerald `#10B981` and amber `#F59E0B` on slate tones. Inter is used across the interface, and the bundled Digital-7 font gives the digital clock its retro character. Animated transitions accompany state changes.
 
-#### Android
-- **Notifications** : Pour les alarmes et minuteurs
-- **Vibration** : Pour les alertes haptiques
-- **Audio** : Pour les sons d'alarme
+## Project Architecture
 
-#### iOS
-- **Notifications** : Demande d'autorisation au premier lancement
-- **Audio** : Accès aux sons système
+Models describe alarms, stopwatch laps and timers; screens manage the state of each tool; a provider controls the theme; and `AlarmService` encapsulates notifications. The alarm screen currently manages its own in-memory list and is not yet connected to `AlarmService`, so alarms created in the interface do not trigger notifications.
 
-## 📱 Compatibilité
+## Installation
 
-### Plateformes Supportées
-- ✅ **Android** : API 21+ (Android 5.0+)
-- ✅ **iOS** : iOS 12.0+
-- ✅ **Web** : Navigateurs modernes
-- ✅ **Desktop** : Windows, macOS, Linux
+### Prerequisites
 
-### Résolutions d'Écran
-- **Smartphones** : 320dp - 480dp
-- **Tablettes** : 600dp - 840dp
-- **Desktop** : 840dp+
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) with Dart `^3.6.1`
+- Android Studio, Xcode or Chrome, depending on the target platform
+- Git
 
-## 🔧 Personnalisation
+### Setup
 
-### Thèmes
-- **Couleurs** : Palette personnalisable via ColorScheme
-- **Polices** : Intégration de Google Fonts
-- **Animations** : Durées et courbes ajustables
-- **Icônes** : Support des Material Icons
-
-### Sons et Vibrations
-- **Sons d'alarme** : Formats MP3, WAV, OGG
-- **Vibrations** : Patterns personnalisables
-- **Notifications** : Styles adaptatifs par plateforme
-
-## 📊 Performance
-
-### Optimisations
-- **Lazy Loading** : Chargement à la demande des composants
-- **Mémoire** : Gestion efficace des ressources
-- **Batterie** : Minimisation de la consommation
-- **Rendu** : 60 FPS garantis sur tous les appareils
-
-### Métriques
-- **Taille APK** : < 50 MB
-- **Démarrage** : < 3 secondes
-- **Mémoire** : < 100 MB en utilisation normale
-- **Batterie** : Impact minimal en arrière-plan
-
-## 🧪 Tests
-
-### Tests Automatisés
-- **Tests unitaires** : Couverture > 80%
-- **Tests de widgets** : Validation de l'interface
-- **Tests d'intégration** : Flux utilisateur complets
-- **Tests de performance** : Métriques de performance
-
-### Exécution des Tests
 ```bash
-# Tests unitaires
-flutter test
-
-# Tests avec couverture
-flutter test --coverage
-
-# Tests d'intégration
-flutter drive --target=test_driver/app.dart
+git clone https://github.com/dhiasaied/Horizia.git
+cd Horizia/Horizia
+flutter pub get
 ```
 
-## 📈 Roadmap
+## Getting Started
 
-### Version 1.1
-- [ ] Synchronisation cloud
-- [ ] Widgets d'accueil
-- [ ] Statistiques avancées
-- [ ] Export des données
+List the available devices, then launch the app:
 
-### Version 1.2
-- [ ] Mode veilleuse intelligent
-- [ ] Intégration calendrier
-- [ ] Rappels personnalisés
-- [ ] Support des wearables
+```bash
+flutter devices
+flutter run
+```
 
-### Version 2.0
-- [ ] Intelligence artificielle
-- [ ] Analyse des habitudes
-- [ ] Recommandations personnalisées
-- [ ] Intégration IoT
+Run it in the browser:
 
-## 🤝 Contribution
+```bash
+flutter run -d chrome
+```
 
-### Comment Contribuer
-1. **Fork** le projet
-2. **Créez** une branche pour votre fonctionnalité
-3. **Commitez** vos changements
-4. **Poussez** vers la branche
-5. **Ouvrez** une Pull Request
+Create release builds:
 
-### Standards de Code
-- **Dart** : Respect des conventions officielles
-- **Flutter** : Guidelines Material Design
-- **Tests** : Tests pour toutes les nouvelles fonctionnalités
-- **Documentation** : Commentaires et documentation API
+```bash
+flutter build apk --release   # Android
+flutter build web --release   # Web
+```
 
-## 📄 Licence
+Check the code with the static analyzer:
 
-Ce projet est sous licence **MIT**. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
+```bash
+flutter analyze
+```
 
-## 🙏 Remerciements
+## Project Structure
 
-- **Flutter Team** : Pour l'excellent framework
-- **Material Design** : Pour les guidelines de design
-- **Communauté Flutter** : Pour le support et les contributions
-- **Utilisateurs** : Pour les retours et suggestions
+```text
+Horizia/
+├── assets/                             # Digital font, sounds and application icon
+├── lib/models/                         # Alarm, stopwatch and timer models
+├── lib/providers/                      # Theme provider
+├── lib/screens/                        # Home and tool screens
+├── lib/services/                       # Alarm notification service
+├── lib/widgets/                        # Alarm dialog and tile
+├── ASSETS_SETUP.md                     # Asset setup notes
+├── setup_assets.bat, setup_assets.ps1  # Windows asset setup scripts
+└── test/                               # Automated tests
+```
 
-## 📞 Support
+## Configuration
 
-### Contact
-- **Email** : support@horizia.app
-- **GitHub** : [Issues](https://github.com/votre-username/horizia/issues)
-- **Discord** : [Serveur communautaire](https://discord.gg/horizia)
+No API key or environment variable is required. Fonts, images and sounds are declared in `pubspec.yaml`; [ASSETS_SETUP.md](ASSETS_SETUP.md) explains how they are prepared. Notifications require the permission of the user on the target platform.
 
-### Documentation
-- **Wiki** : [Documentation complète](https://github.com/votre-username/horizia/wiki)
-- **API Reference** : [Documentation API](https://horizia.app/docs)
-- **Tutoriels** : [Guides d'utilisation](https://horizia.app/tutorials)
+## Screenshots & Preview
 
----
+Screenshots have not been added to this repository yet. To preview the project, run it locally as described in [Getting Started](#getting-started).
 
-**Horizia** - Organisez votre temps, maximisez votre productivité ! ⏰✨
+## Video Presentation
+
+No video presentation is currently available for this project.
+
+## Performance & Optimization
+
+- The clock refreshes once per second and the stopwatch every 50 milliseconds.
+- Timers and animation controllers are released when their screens are disposed.
+- Lists are built lazily with `ListView.builder`.
+
+## Responsive Design
+
+Safe areas, media queries and a layout builder adapt the tools to different screens. Layout overflow corrections are documented in [OVERFLOW_FIX_README.md](OVERFLOW_FIX_README.md).
+
+## Security
+
+Horizia has no account, no remote service and no data collection. Only the theme preference is stored on the device.
+
+## Future Improvements
+
+- Connect the alarm screen to the notification service.
+- Save alarms, timers and laps between sessions.
+- Play the bundled sounds when alarms and timers end.
+- Add snooze and home screen widgets.
+
+## Author
+
+**Dhia Eddine Saied** - Full Stack Developer and UI/UX Designer
+
+- GitHub: [@dhiasaied](https://github.com/dhiasaied)
+- LinkedIn: [saied-dhia](https://www.linkedin.com/in/saied-dhia/)
+- TikTok: [@devdhia](https://www.tiktok.com/@devdhia)
+
+## License
+
+© Dhia Eddine Saied — All Rights Reserved.
